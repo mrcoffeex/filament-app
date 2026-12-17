@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Students\Schemas;
 
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class StudentInfolist
@@ -11,18 +12,24 @@ class StudentInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('id_number'),
-                TextEntry::make('name'),
-                TextEntry::make('gender')
-                    ->placeholder('-'),
-                TextEntry::make('year_level')
-                    ->placeholder('-'),
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
+                Section::make('Student Information')
+                    ->description('This section contains the student information.')
+                    ->schema([
+                        TextEntry::make('id_number')
+                            ->label('ID Number')
+                            ->badge(),
+                        TextEntry::make('name')
+                            ->label('Name'),
+                        TextEntry::make('gender')
+                            ->label('Gender'),
+                        TextEntry::make('year_level')
+                            ->label('Year Level')
+                            ->badge(),
+                        TextEntry::make('course')
+                            ->label('Course')
+                            ->badge()
+                            ->color('info'),
+                    ]),
             ]);
     }
 }

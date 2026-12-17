@@ -16,7 +16,7 @@ return new class extends Migration
             $table->ulid('id_number', 12);
             $table->string('name', 255);
             $table->string('gender', 6)->nullable();
-            $table->string('year_level', 5)->nullable();
+            $table->string('year_level', 12)->nullable();
             $table->json('course')->nullable();
             $table->timestamps();
         });
